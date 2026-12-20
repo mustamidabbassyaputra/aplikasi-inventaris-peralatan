@@ -60,8 +60,9 @@
 <body>
     <aside>
         <div class="logo">Stok<span>Ku</span></div>
-        <a href="{{ route('barang.index') }}">📦 Daftar Barang</a>
-        <a href="{{ route('barang.create') }}">➕ Tambah Barang</a>
+        <a href="{{ route('equipments.index') }}">📦 Daftar Peralatan</a>
+<a href="{{ route('equipments.create') }}">➕ Tambah Peralatan</a>
+<a href="{{ route('categories.index') }}">📁 Daftar Kategori</a>
     </aside>
 
     <div class="wrap">

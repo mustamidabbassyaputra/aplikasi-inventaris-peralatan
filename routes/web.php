@@ -1,14 +1,20 @@
 <?php
-
-use App\Http\Controllers\BarangController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\CategoryController;
 
-Route::get('/', fn () => redirect()->route('barang.index'));
+// Halaman utama menuju daftar peralatan
+Route::get('/', function () {
+    return redirect()->route('equipments.index');
+});
 
-Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
-Route::get('/barang/create', [BarangController::class, 'create'])->name('barang.create');
-Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
-Route::get('/barang/{kode}', [BarangController::class, 'show'])->name('barang.show');
-Route::get('/barang/{kode}/edit', [BarangController::class, 'edit'])->name('barang.edit');
-Route::match(['put', 'patch'], '/barang/{kode}', [BarangController::class, 'update'])->name('barang.update');
-Route::delete('/barang/{kode}', [BarangController::class, 'destroy'])->name('barang.destroy');
+// CRUD peralatan
+Route::resource('equipments', EquipmentController::class);
+
+// Daftar kategori
+Route::get('/categories', [CategoryController::class, 'index'])
+    ->name('categories.index');
+
+// Hapus kategori
+Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+    ->name('categories.destroy');
